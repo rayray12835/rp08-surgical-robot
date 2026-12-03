@@ -1,0 +1,36 @@
+<!-- RP08 mock OR scene. Copy this file into SO-ARM100/Simulation/SO101/ (next to so101_new_calib.xml). -->
+<!-- Units: metres. z = 0 is the tabletop. The robot base sits at the origin. -->
+<mujoco model="rp08_scene">
+  <include file="so101_new_calib.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <global azimuth="135" elevation="-30"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.45 0.55" rgb2="0.08 0.1 0.14" width="512" height="3072"/>
+    <texture type="2d" name="tabletex" builtin="checker" rgb1="0.75 0.75 0.75" rgb2="0.65 0.65 0.65" width="300" height="300"/>
+    <material name="table" texture="tabletex" texuniform="true" texrepeat="10 10"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2" dir="0 0 -1" directional="true"/>
+    <!-- Tabletop: 120 x 70 cm -->
+    <geom name="table" type="box" size="0.60 0.35 0.005" pos="0.20 0 -0.005" material="table"/>
+
+    <!-- Spine phantom placeholder (L3-L5 block, 15 x 10 x 6 cm). Replace with the VerSe STL later. -->
+    <geom name="phantom" type="box" size="0.05 0.075 0.03" pos="0.24 0 0.03" rgba="0.95 0.9 0.8 1"
+          contype="0" conaffinity="0"/>
+
+    <!-- Instrument tray placeholder (20 x 30 cm), outside the arm's reach -->
+    <geom name="tray" type="box" size="0.10 0.15 0.01" pos="-0.10 0.45 0.01" rgba="0.6 0.6 0.65 1"
+          contype="0" conaffinity="0"/>
+
+    <!-- Staff hand/forearm stand-in. Moved from Python through mocap. No physical contact, distance only. -->
+    <body name="hand" mocap="true" pos="0.20 0.55 0.12">
+      <geom name="hand" type="capsule" size="0.04 0.10" euler="90 0 0" rgba="0.2 0.6 1 0.8"
+            contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>

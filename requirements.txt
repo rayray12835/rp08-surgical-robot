@@ -1,0 +1,8 @@
+mujoco
+numpy
+opencv-python
+imageio
+imageio-ffmpeg
+pillow
+feetech-servo-sdk
+anthropic

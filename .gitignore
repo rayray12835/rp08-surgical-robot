@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+SO-ARM100/
+*.mp4.part
+out/

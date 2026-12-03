@@ -1,0 +1,37 @@
+{
+  "shoulder_pan": {
+    "id": 1,
+    "zero": 2047.0,
+    "sign": 1,
+    "min_counts": 1189.0,
+    "max_counts": 3093.0
+  },
+  "shoulder_lift": {
+    "id": 2,
+    "zero": 2047.0,
+    "sign": 1,
+    "min_counts": 977.0,
+    "max_counts": 2462.0
+  },
+  "elbow_flex": {
+    "id": 3,
+    "zero": 2048.0,
+    "sign": 1,
+    "min_counts": 1173.0,
+    "max_counts": 2816.0
+  },
+  "wrist_flex": {
+    "id": 4,
+    "zero": 2047.0,
+    "sign": 1,
+    "min_counts": 1193.0,
+    "max_counts": 3127.0
+  },
+  "wrist_roll": {
+    "id": 5,
+    "zero": 2047.0,
+    "sign": -1,
+    "min_counts": 60.0,
+    "max_counts": 4035.0
+  }
+}
